@@ -11,12 +11,37 @@ Aplicação em Python que combina um painel interativo (**Streamlit + Plotly**) 
 ## Como Instalar e Rodar
 
 ```bash
-git clone [https://github.com/dmnqaires/data-pilot.git](https://github.com/dmnqaires/data-pilot.git)
+git clone https://github.com/dmnqaires/data-pilot.git
 cd data-pilot
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements.txt
 copy .env.example .env
-# Editar o .env e adicionar sua OPENROUTER_API_KEY
+# Edite o .env e adicione sua OPENROUTER_API_KEY
 python -m src.data_prep
 streamlit run app.py
+```
+
+## Ferramentas Disponíveis para o Agente
+| Ferramenta | Descrição | Parâmetros |
+| :--- | :--- | :--- |
+| `calcular_receita_total` | Soma a receita de pedidos concluídos | `data_inicio`, `data_fim` (opcionais) |
+| `calcular_total_pedidos` | Conta pedidos concluídos | `data_inicio`, `data_fim` (opcionais) |
+| `calcular_ticket_medio` | Calcula o ticket médio por pedido concluído | `data_inicio`, `data_fim` (opcionais) |
+| `calcular_clientes_unicos` | Conta clientes únicos com pedidos concluídos | `data_inicio`, `data_fim` (opcionais) |
+| `calcular_taxa_cancelamento` | Percentual de pedidos cancelados | `data_inicio`, `data_fim` (opcionais) |
+| `calcular_receita_media_por_cliente` | **Melhoria:** receita média por cliente único | `data_inicio`, `data_fim` (opcionais) |
+| `obter_top_5_cidades` | **Melhoria:** top 5 cidades por receita | `data_inicio`, `data_fim` (opcionais) |
+
+## Melhorias Implementadas
+- Nova métrica: **receita média por cliente** (no painel e no chat).
+- Novo gráfico: **Top 5 cidades que mais vendem** (no painel e via ferramenta no chat).
+- Filtro opcional por **período de datas** (`data_inicio` e `data_fim`) em todas as ferramentas.
+
+## Capturas de Tela
+
+### Painel de Vendas
+![Painel de Vendas](docs/print-data-pilot-painel.PNG)
+
+### Conversa com os Dados
+![Conversa com os Dados](docs/print-data-pilot-chat.PNG)
